@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sunridge Academy — Where Every Child Shines</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400&family=Fredoka+One&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+  <!-- ANNOUNCEMENT BAR -->
+  <div id="announcementBar">
+    <div class="ann-track" id="annTrack">
+      <span><i class="fas fa-bullhorn"></i> Open House: Saturday, March 8th — 10am to 2pm! Register now.</span>
+      <span><i class="fas fa-star"></i> Sunridge Academy ranked #1 Elementary School in the District 2024!</span>
+      <span><i class="fas fa-calendar"></i> Spring Break: April 14–18. Classes resume April 21.</span>
+      <span><i class="fas fa-trophy"></i> Science Fair entries due by March 31 — sign up today!</span>
+    </div>
+    <button id="annClose" aria-label="Close"><i class="fas fa-times"></i></button>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav id="navbar">
+    <a href="#home" class="nav-logo">
+      <div class="logo-icon">
+        <i class="fas fa-sun"></i>
+      </div>
+      <div class="logo-text">
+        <span class="logo-main">Sunridge</span>
+        <span class="logo-sub">Academy</span>
+      </div>
+    </a>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home" class="nav-link active">Home</a></li>
+      <li class="dropdown">
+        <a href="#about" class="nav-link">About <i class="fas fa-chevron-down"></i></a>
+        <ul class="dropdown-menu">
+          <li><a href="#about">Our Story</a></li>
+          <li><a href="#staff">Faculty & Staff</a></li>
+          <li><a href="#values">Core Values</a></li>
+        </ul>
+      </li>
+      <li class="dropdown">
+        <a href="#academics" class="nav-link">Academics <i class="fas fa-chevron-down"></i></a>
+        <ul class="dropdown-menu">
+          <li><a href="#academics">Programs</a></li>
+          <li><a href="#schedule">Daily Schedule</a></li>
+          <li><a href="#calendar">School Calendar</a></li>
+        </ul>
+      </li>
+      <li><a href="#news" class="nav-link">News & Events</a></li>
+      <li><a href="#gallery" class="nav-link">Gallery</a></li>
+      <li><a href="#contact" class="nav-link">Contact</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <button class="btn-login" id="loginBtn"><i class="fas fa-user"></i> Login</button>
+      <a href="#apply" class="btn-apply">Apply Now</a>
+    </div>
+
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-overlay" id="mobileOverlay"></div>
+  <aside class="mobile-menu" id="mobileMenu">
+    <div class="mobile-menu-header">
+      <div class="logo-text">
+        <span class="logo-main">Sunridge</span>
+        <span class="logo-sub">Academy</span>
+      </div>
+      <button id="mobileClose"><i class="fas fa-times"></i></button>
+    </div>
+    <ul class="mobile-nav-links">
+      <li><a href="#home" class="mm-link"><i class="fas fa-home"></i> Home</a></li>
+      <li><a href="#about" class="mm-link"><i class="fas fa-school"></i> About</a></li>
+      <li><a href="#academics" class="mm-link"><i class="fas fa-book"></i> Academics</a></li>
+      <li><a href="#schedule" class="mm-link"><i class="fas fa-clock"></i> Schedule</a></li>
+      <li><a href="#news" class="mm-link"><i class="fas fa-newspaper"></i> News & Events</a></li>
+      <li><a href="#gallery" class="mm-link"><i class="fas fa-images"></i> Gallery</a></li>
+      <li><a href="#contact" class="mm-link"><i class="fas fa-envelope"></i> Contact</a></li>
+    </ul>
+    <div class="mobile-actions">
+      <button class="btn-login-m" id="loginBtnM"><i class="fas fa-user"></i> Parent/Student Login</button>
+      <a href="#apply" class="btn-apply-m mm-link">Apply Now →</a>
+    </div>
+  </aside>
+
+  <!-- LOGIN MODAL -->
+  <div class="modal-backdrop" id="loginModal">
+    <div class="modal login-modal">
+      <button class="modal-close" id="modalClose"><i class="fas fa-times"></i></button>
+      <div class="modal-left">
+        <div class="modal-brand">
+          <div class="logo-icon large"><i class="fas fa-sun"></i></div>
+          <h2>Welcome Back!</h2>
+          <p>Sign in to access your portal, grades, schedules, and announcements.</p>
+        </div>
+        <div class="login-features">
+          <div><i class="fas fa-chart-line"></i><span>Track Grades</span></div>
+          <div><i class="fas fa-calendar-check"></i><span>View Attendance</span></div>
+          <div><i class="fas fa-bell"></i><span>Get Notifications</span></div>
+          <div><i class="fas fa-comments"></i><span>Message Teachers</span></div>
+        </div>
+      </div>
+      <div class="modal-right">
+        <div class="login-tabs">
+          <button class="ltab active" data-tab="parent">Parent</button>
+          <button class="ltab" data-tab="student">Student</button>
+          <button class="ltab" data-tab="staff">Staff</button>
+        </div>
+        <form id="loginForm" novalidate>
+          <div class="form-group">
+            <label><i class="fas fa-envelope"></i> Email / Student ID</label>
+            <input type="text" id="loginEmail" placeholder="Enter your email or ID" required/>
+            <span class="field-error" id="emailErr"></span>
+          </div>
+          <div class="form-group">
+            <label><i class="fas fa-lock"></i> Password</label>
+            <div class="pass-wrap">
+              <input type="password" id="loginPass" placeholder="Enter your password" required/>
+              <button type="button" class="toggle-pass" id="togglePass"><i class="fas fa-eye"></i></button>
+            </div>
+            <span class="field-error" id="passErr"></span>
+          </div>
+          <div class="form-check">
+            <input type="checkbox" id="remember"/><label for="remember">Remember me</label>
+            <a href="#" class="forgot-link">Forgot password?</a>
+          </div>
+          <button type="submit" class="btn-submit" id="loginSubmit">
+            <span>Sign In</span><i class="fas fa-arrow-right"></i>
+          </button>
+          <div class="login-divider"><span>New here?</span></div>
+          <a href="#apply" class="btn-apply-link" id="applyFromLogin">Apply for Admission →</a>
+        </form>
+        <div class="login-success hidden" id="loginSuccess">
+          <div class="success-icon"><i class="fas fa-check-circle"></i></div>
+          <h3>Login Successful!</h3>
+          <p>Redirecting to your dashboard...</p>
+          <div class="loading-bar"><div class="loading-fill"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <section id="home" class="hero">
+    <div class="hero-shapes">
+      <div class="shape shape-1"></div>
+      <div class="shape shape-2"></div>
+      <div class="shape shape-3"></div>
+      <div class="shape shape-4"></div>
+      <div class="shape shape-5"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge reveal">🏆 Ranked #1 District Elementary School 2024</div>
+      <h1 class="hero-title reveal">
+        Where Every<br/>
+        <span class="highlight">Child Shines</span><br/>
+        & Grows
+      </h1>
+      <p class="hero-sub reveal">Nurturing curious minds from Kindergarten through 8th Grade with innovative programs, dedicated educators, and a joyful learning environment.</p>
+      <div class="hero-btns reveal">
+        <a href="#apply" class="btn-primary">Apply for 2025–26 <i class="fas fa-arrow-right"></i></a>
+        <a href="#about" class="btn-secondary">Take a Tour <i class="fas fa-play-circle"></i></a>
+      </div>
+      <div class="hero-stats reveal">
+        <div class="hstat"><span class="hstat-n" data-target="850">0</span><span class="hstat-l">Students</span></div>
+        <div class="hstat-divider"></div>
+        <div class="hstat"><span class="hstat-n" data-target="62">0</span><span class="hstat-l">Teachers</span></div>
+        <div class="hstat-divider"></div>
+        <div class="hstat"><span class="hstat-n" data-target="98">0</span><span class="hstat-l">% Satisfaction</span></div>
+        <div class="hstat-divider"></div>
+        <div class="hstat"><span class="hstat-n" data-target="35">0</span><span class="hstat-l">Years Legacy</span></div>
+      </div>
+    </div>
+    <div class="hero-visual reveal">
+      <div class="hero-img-wrap">
+        <img src="https://images.unsplash.com/photo-1588072432836-e10032774350?w=600&q=80" alt="Happy students learning" loading="lazy"/>
+        <div class="hero-img-badge badge-top">
+          <i class="fas fa-star"></i>
+          <span>Outstanding<br/>Education</span>
+        </div>
+        <div class="hero-img-badge badge-bottom">
+          <i class="fas fa-heart"></i>
+          <span>Safe &<br/>Caring</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-scroll-hint">
+      <span>Scroll down</span>
+      <div class="scroll-dot"></div>
+    </div>
+  </section>
+
+  <!-- QUICK LINKS -->
+  <section class="quick-links">
+    <div class="ql-grid">
+      <a href="#schedule" class="ql-card ql-blue">
+        <div class="ql-icon"><i class="fas fa-clock"></i></div>
+        <div class="ql-text">
+          <h3>Daily Schedule</h3>
+          <p>View class timetables</p>
+        </div>
+        <i class="fas fa-chevron-right ql-arrow"></i>
+      </a>
+      <a href="#calendar" class="ql-card ql-green">
+        <div class="ql-icon"><i class="fas fa-calendar-alt"></i></div>
+        <div class="ql-text">
+          <h3>School Calendar</h3>
+          <p>Events & holidays</p>
+        </div>
+        <i class="fas fa-chevron-right ql-arrow"></i>
+      </a>
+      <a href="#apply" class="ql-card ql-orange">
+        <div class="ql-icon"><i class="fas fa-file-alt"></i></div>
+        <div class="ql-text">
+          <h3>Admissions</h3>
+          <p>Apply for next year</p>
+        </div>
+        <i class="fas fa-chevron-right ql-arrow"></i>
+      </a>
+      <button class="ql-card ql-purple" id="qlLogin">
+        <div class="ql-icon"><i class="fas fa-portal-enter fas fa-sign-in-alt"></i></div>
+        <div class="ql-text">
+          <h3>Parent Portal</h3>
+          <p>Grades & attendance</p>
+        </div>
+        <i class="fas fa-chevron-right ql-arrow"></i>
+      </button>
+      <a href="#contact" class="ql-card ql-red">
+        <div class="ql-icon"><i class="fas fa-phone-alt"></i></div>
+        <div class="ql-text">
+          <h3>Contact Us</h3>
+          <p>Reach our offices</p>
+        </div>
+        <i class="fas fa-chevron-right ql-arrow"></i>
+      </a>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="about">
+    <div class="section-header center reveal">
+      <span class="section-tag">Who We Are</span>
+      <h2 class="section-title">A Community Built on <span class="highlight">Learning & Love</span></h2>
+      <p class="section-sub">Sunridge Academy has been a cornerstone of quality education since 1989, fostering academic excellence alongside social and emotional growth.</p>
+    </div>
+    <div class="about-grid">
+      <div class="about-img-block reveal-left">
+        <img src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=600&q=80" alt="Students in classroom" loading="lazy"/>
+        <div class="about-img-badge">
+          <i class="fas fa-award"></i>
+          <div><strong>Accredited</strong><span>Since 1989</span></div>
+        </div>
+      </div>
+      <div class="about-content reveal-right">
+        <p>At Sunridge, we believe that every child is uniquely brilliant. Our dedicated faculty of over 62 credentialed teachers brings passion, patience, and innovation to every classroom, from Kindergarten all the way through 8th Grade.</p>
+        <p>We combine rigorous academics with arts, athletics, STEM, and social-emotional learning to ensure every student is prepared not just for the next grade — but for life.</p>
+        <div class="values-grid">
+          <div class="value-item">
+            <div class="value-icon" style="background:#FFF3E0;color:#F57C00"><i class="fas fa-lightbulb"></i></div>
+            <div><strong>Innovation</strong><p>Cutting-edge STEM & project-based learning</p></div>
+          </div>
+          <div class="value-item">
+            <div class="value-icon" style="background:#E8F5E9;color:#388E3C"><i class="fas fa-leaf"></i></div>
+            <div><strong>Sustainability</strong><p>Eco-conscious campus and curriculum</p></div>
+          </div>
+          <div class="value-item">
+            <div class="value-icon" style="background:#E3F2FD;color:#1976D2"><i class="fas fa-users"></i></div>
+            <div><strong>Inclusion</strong><p>Every student belongs and is celebrated</p></div>
+          </div>
+          <div class="value-item">
+            <div class="value-icon" style="background:#FCE4EC;color:#C2185B"><i class="fas fa-heart"></i></div>
+            <div><strong>Wellbeing</strong><p>Social-emotional learning at our core</p></div>
+          </div>
+        </div>
+        <a href="#apply" class="btn-primary">Learn More About Us</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACADEMICS / PROGRAMS -->
+  <section id="academics" class="academics">
+    <div class="section-header center reveal">
+      <span class="section-tag">Academics</span>
+      <h2 class="section-title">Programs Designed to <span class="highlight">Inspire</span></h2>
+      <p class="section-sub">From K through 8th Grade, our curriculum is designed to challenge, engage, and delight every learner.</p>
+    </div>
+    <div class="grade-tabs reveal">
+      <button class="gtab active" data-grade="k2">K – 2nd Grade</button>
+      <button class="gtab" data-grade="35">3rd – 5th Grade</button>
+      <button class="gtab" data-grade="68">6th – 8th Grade</button>
+    </div>
+    <div class="grade-content" id="gradeContent">
+      <!-- Filled by JS -->
+    </div>
+    <div class="programs-grid reveal">
+      <div class="prog-card" style="--c:#FF6B6B">
+        <div class="prog-icon"><i class="fas fa-flask"></i></div>
+        <h3>STEM & Robotics</h3>
+        <p>Hands-on science, tech, engineering, math labs and coding clubs for all ages.</p>
+        <span class="prog-tag">Grades 3–8</span>
+      </div>
+      <div class="prog-card" style="--c:#4ECDC4">
+        <div class="prog-icon"><i class="fas fa-palette"></i></div>
+        <h3>Arts & Music</h3>
+        <p>Visual arts, choir, orchestra, drama club, and annual Spring Showcase.</p>
+        <span class="prog-tag">All Grades</span>
+      </div>
+      <div class="prog-card" style="--c:#45B7D1">
+        <div class="prog-icon"><i class="fas fa-globe"></i></div>
+        <h3>World Languages</h3>
+        <p>Spanish immersion from K, Mandarin and French introduced from 3rd Grade.</p>
+        <span class="prog-tag">All Grades</span>
+      </div>
+      <div class="prog-card" style="--c:#96CEB4">
+        <div class="prog-icon"><i class="fas fa-running"></i></div>
+        <h3>Athletics & PE</h3>
+        <p>Daily physical education plus 12 intramural and competitive sports teams.</p>
+        <span class="prog-tag">All Grades</span>
+      </div>
+      <div class="prog-card" style="--c:#FFEAA7">
+        <div class="prog-icon"><i class="fas fa-book-reader"></i></div>
+        <h3>Reading & Literacy</h3>
+        <p>Structured literacy programs with personalized reading coaches and libraries.</p>
+        <span class="prog-tag">K–5th</span>
+      </div>
+      <div class="prog-card" style="--c:#DDA0DD">
+        <div class="prog-icon"><i class="fas fa-brain"></i></div>
+        <h3>Gifted & Support</h3>
+        <p>GATE enrichment and inclusive support services for all learning needs.</p>
+        <span class="prog-tag">All Grades</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- DAILY SCHEDULE -->
+  <section id="schedule" class="schedule">
+    <div class="section-header center reveal">
+      <span class="section-tag">Daily Life</span>
+      <h2 class="section-title">A Day at <span class="highlight">Sunridge Academy</span></h2>
+      <p class="section-sub">Our carefully structured day balances rigorous learning with play, creativity, and rest.</p>
+    </div>
+    <div class="schedule-selector reveal">
+      <label>Select Grade Level:</label>
+      <div class="sched-btns">
+        <button class="sbtn active" data-sched="k2">K–2nd</button>
+        <button class="sbtn" data-sched="35">3rd–5th</button>
+        <button class="sbtn" data-sched="68">6th–8th</button>
+      </div>
+    </div>
+    <div class="schedule-wrapper">
+      <div class="schedule-timeline" id="scheduleTimeline">
+        <!-- Filled by JS -->
+      </div>
+      <div class="schedule-aside">
+        <div class="schedule-note">
+          <i class="fas fa-info-circle"></i>
+          <div>
+            <strong>Before & After School Care</strong>
+            <p>We offer supervised care from 7:00 AM and until 6:00 PM daily. Contact the office to enroll.</p>
+          </div>
+        </div>
+        <div class="schedule-note green">
+          <i class="fas fa-utensils"></i>
+          <div>
+            <strong>Lunch Program</strong>
+            <p>Hot lunch available daily. Menus posted monthly. Dietary accommodations available on request.</p>
+          </div>
+        </div>
+        <div class="schedule-note purple">
+          <i class="fas fa-bus"></i>
+          <div>
+            <strong>Bus Service</strong>
+            <p>District bus routes available. Routes and stops updated each semester. Register at the office.</p>
+          </div>
+        </div>
+        <div class="download-btn">
+          <a href="#" class="btn-outline"><i class="fas fa-download"></i> Download Full Schedule PDF</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCHOOL CALENDAR -->
+  <section id="calendar" class="calendar-section">
+    <div class="section-header center reveal">
+      <span class="section-tag">School Calendar</span>
+      <h2 class="section-title">Important <span class="highlight">Dates & Events</span></h2>
+    </div>
+    <div class="cal-layout">
+      <div class="mini-calendar reveal-left">
+        <div class="cal-nav">
+          <button id="calPrev"><i class="fas fa-chevron-left"></i></button>
+          <span id="calMonthYear"></span>
+          <button id="calNext"><i class="fas fa-chevron-right"></i></button>
+        </div>
+        <div class="cal-weekdays">
+          <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
+        </div>
+        <div class="cal-days" id="calDays"></div>
+      </div>
+      <div class="events-list reveal-right">
+        <h3>Upcoming Events</h3>
+        <div class="events-ul" id="eventsList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWS -->
+  <section id="news" class="news-section">
+    <div class="section-header center reveal">
+      <span class="section-tag">News & Events</span>
+      <h2 class="section-title">What's Happening at <span class="highlight">Sunridge</span></h2>
+    </div>
+    <div class="news-grid">
+      <article class="news-card featured reveal">
+        <div class="news-img">
+          <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=700&q=80" alt="Science Fair" loading="lazy"/>
+          <span class="news-cat">Science</span>
+        </div>
+        <div class="news-body">
+          <div class="news-meta"><i class="fas fa-calendar"></i> March 31, 2025 · 5 min read</div>
+          <h3>Annual Science Fair Returns — Bigger & Better Than Ever!</h3>
+          <p>This year's Science Fair features over 200 student projects spanning robotics, ecology, chemistry, and more. Judges from local universities will award scholarships to the top three...</p>
+          <a href="#" class="news-read">Read More <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </article>
+      <article class="news-card reveal" style="transition-delay:.1s">
+        <div class="news-img">
+          <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=500&q=80" alt="Open House" loading="lazy"/>
+          <span class="news-cat orange">Admissions</span>
+        </div>
+        <div class="news-body">
+          <div class="news-meta"><i class="fas fa-calendar"></i> March 8, 2025</div>
+          <h3>Spring Open House — Come See Our Campus!</h3>
+          <p>Families interested in enrollment for 2025–26 are invited to tour our facilities and meet our faculty...</p>
+          <a href="#" class="news-read">Read More <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </article>
+      <article class="news-card reveal" style="transition-delay:.2s">
+        <div class="news-img">
+          <img src="https://images.unsplash.com/photo-1574391884720-bbc3740c59d1?w=500&q=80" alt="Basketball" loading="lazy"/>
+          <span class="news-cat green">Athletics</span>
+        </div>
+        <div class="news-body">
+          <div class="news-meta"><i class="fas fa-calendar"></i> Feb 28, 2025</div>
+          <h3>Sunridge Eagles Win District Basketball Championship!</h3>
+          <p>Our 7th–8th grade boys' basketball team brought home the District Championship trophy in an exciting overtime finish...</p>
+          <a href="#" class="news-read">Read More <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </article>
+      <article class="news-card reveal" style="transition-delay:.3s">
+        <div class="news-img">
+          <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=500&q=80" alt="Art Show" loading="lazy"/>
+          <span class="news-cat purple">Arts</span>
+        </div>
+        <div class="news-body">
+          <div class="news-meta"><i class="fas fa-calendar"></i> Feb 14, 2025</div>
+          <h3>Spring Art Showcase — Student Creations on Display</h3>
+          <p>Over 300 pieces of student artwork will be on display in the gymnasium from March 20–27. Free and open to all families...</p>
+          <a href="#" class="news-read">Read More <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </article>
+    </div>
+    <div class="news-more center">
+      <a href="#" class="btn-outline">View All News & Events <i class="fas fa-arrow-right"></i></a>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery" class="gallery-section">
+    <div class="section-header center reveal">
+      <span class="section-tag">Life at Sunridge</span>
+      <h2 class="section-title">Our <span class="highlight">Campus & Community</span></h2>
+    </div>
+    <div class="gallery-filters reveal">
+      <button class="gf active" data-filter="all">All</button>
+      <button class="gf" data-filter="classroom">Classroom</button>
+      <button class="gf" data-filter="sports">Sports</button>
+      <button class="gf" data-filter="arts">Arts</button>
+      <button class="gf" data-filter="campus">Campus</button>
+    </div>
+    <div class="gallery-grid" id="galleryGrid">
+      <div class="g-item" data-cat="classroom">
+        <img src="https://images.unsplash.com/photo-1581726690015-c9861fa5057f?w=500&q=80" alt="Classroom" loading="lazy"/>
+        <div class="g-overlay"><span>Learning Together</span></div>
+      </div>
+      <div class="g-item tall" data-cat="campus">
+        <img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=500&q=80" alt="Campus" loading="lazy"/>
+        <div class="g-overlay"><span>Our Beautiful Campus</span></div>
+      </div>
+      <div class="g-item" data-cat="sports">
+        <img src="https://images.unsplash.com/photo-1546519638-68e109498ffc?w=500&q=80" alt="Sports" loading="lazy"/>
+        <div class="g-overlay"><span>Team Spirit</span></div>
+      </div>
+      <div class="g-item" data-cat="arts">
+        <img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=500&q=80" alt="Art" loading="lazy"/>
+        <div class="g-overlay"><span>Creative Expression</span></div>
+      </div>
+      <div class="g-item" data-cat="classroom">
+        <img src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=500&q=80" alt="Library" loading="lazy"/>
+        <div class="g-overlay"><span>Library & Reading</span></div>
+      </div>
+      <div class="g-item tall" data-cat="sports">
+        <img src="https://images.unsplash.com/photo-1579952363873-27f3bade9f55?w=500&q=80" alt="Basketball" loading="lazy"/>
+        <div class="g-overlay"><span>Game Day</span></div>
+      </div>
+      <div class="g-item" data-cat="arts">
+        <img src="https://images.unsplash.com/photo-1460518451285-97b6aa326961?w=500&q=80" alt="Music" loading="lazy"/>
+        <div class="g-overlay"><span>Music & Choir</span></div>
+      </div>
+      <div class="g-item" data-cat="campus">
+        <img src="https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?w=500&q=80" alt="Playground" loading="lazy"/>
+        <div class="g-overlay"><span>Playground Fun</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials">
+    <div class="section-header center reveal">
+      <span class="section-tag">What Families Say</span>
+      <h2 class="section-title">Stories from Our <span class="highlight">Community</span></h2>
+    </div>
+    <div class="tes-wrapper">
+      <div class="tes-track" id="tesTrack">
+        <div class="tes-card">
+          <div class="tes-stars">★★★★★</div>
+          <p>"My daughter went from being shy and struggling with reading to leading the debate club by 5th Grade. Sunridge's teachers truly see every child as an individual."</p>
+          <div class="tes-author">
+            <img src="https://i.pravatar.cc/48?img=5" alt="Parent"/>
+            <div><strong>Maria Johnson</strong><span>Parent of Grade 5 Student</span></div>
+          </div>
+        </div>
+        <div class="tes-card">
+          <div class="tes-stars">★★★★★</div>
+          <p>"The STEM program here is exceptional. My son built his first working robot in 4th grade. He's now competing nationally and is passionate about engineering."</p>
+          <div class="tes-author">
+            <img src="https://i.pravatar.cc/48?img=12" alt="Parent"/>
+            <div><strong>David Chen</strong><span>Parent of Grade 7 Student</span></div>
+          </div>
+        </div>
+        <div class="tes-card">
+          <div class="tes-stars">★★★★★</div>
+          <p>"I love Sunridge! My teachers know my name and actually listen to me. I made my best friends here and I feel safe every day."</p>
+          <div class="tes-author">
+            <img src="https://i.pravatar.cc/48?img=22" alt="Student"/>
+            <div><strong>Aisha M., Age 11</strong><span>6th Grade Student</span></div>
+          </div>
+        </div>
+        <div class="tes-card">
+          <div class="tes-stars">★★★★★</div>
+          <p>"Moving mid-year, we were nervous about switching schools. The Sunridge community welcomed us with open arms. Our twins thrived immediately."</p>
+          <div class="tes-author">
+            <img src="https://i.pravatar.cc/48?img=31" alt="Parent"/>
+            <div><strong>Robert & Susan Park</strong><span>Parents of 3rd Grade Twins</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="tes-controls">
+        <button id="tesPrev"><i class="fas fa-chevron-left"></i></button>
+        <div id="tesDots"></div>
+        <button id="tesNext"><i class="fas fa-chevron-right"></i></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ADMISSIONS / APPLY -->
+  <section id="apply" class="apply-section">
+    <div class="apply-header reveal">
+      <span class="section-tag light">Admissions 2025–26</span>
+      <h2 class="section-title light">Join the <span class="highlight-light">Sunridge Family</span></h2>
+      <p class="section-sub light">Applying is easy! Complete the form below and our admissions team will contact you within 2–3 business days.</p>
+    </div>
+    <div class="apply-layout">
+      <div class="apply-steps reveal-left">
+        <h3>Admission Process</h3>
+        <div class="steps">
+          <div class="step active-step">
+            <div class="step-num">1</div>
+            <div><strong>Submit Application</strong><p>Complete and submit the form below.</p></div>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <div><strong>Document Review</strong><p>We review your child's previous records and reports.</p></div>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <div><strong>Campus Visit</strong><p>Schedule an in-person tour and student assessment.</p></div>
+          </div>
+          <div class="step">
+            <div class="step-num">4</div>
+            <div><strong>Enrollment Offer</strong><p>Receive your official offer letter and enrollment packet.</p></div>
+          </div>
+        </div>
+        <div class="apply-info-box">
+          <h4><i class="fas fa-info-circle"></i> Key Dates</h4>
+          <ul>
+            <li><strong>Applications Open:</strong> Jan 15, 2025</li>
+            <li><strong>Priority Deadline:</strong> March 31, 2025</li>
+            <li><strong>Final Deadline:</strong> May 30, 2025</li>
+            <li><strong>Decisions Sent:</strong> Rolling</li>
+          </ul>
+        </div>
+      </div>
+      <div class="apply-form-wrap reveal-right">
+        <form id="applyForm" novalidate>
+          <h3>Student Application Form</h3>
+          <div class="form-section-title">Child's Information</div>
+          <div class="form-row2">
+            <div class="form-group">
+              <label>First Name *</label>
+              <input type="text" name="childFirst" placeholder="First name" required/>
+            </div>
+            <div class="form-group">
+              <label>Last Name *</label>
+              <input type="text" name="childLast" placeholder="Last name" required/>
+            </div>
+          </div>
+          <div class="form-row2">
+            <div class="form-group">
+              <label>Date of Birth *</label>
+              <input type="date" name="dob" required/>
+            </div>
+            <div class="form-group">
+              <label>Grade Applying For *</label>
+              <select name="grade" required>
+                <option value="">Select Grade</option>
+                <option>Kindergarten</option>
+                <option>1st Grade</option>
+                <option>2nd Grade</option>
+                <option>3rd Grade</option>
+                <option>4th Grade</option>
+                <option>5th Grade</option>
+                <option>6th Grade</option>
+                <option>7th Grade</option>
+                <option>8th Grade</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-section-title">Parent / Guardian Information</div>
+          <div class="form-row2">
+            <div class="form-group">
+              <label>Parent/Guardian Name *</label>
+              <input type="text" name="parentName" placeholder="Full name" required/>
+            </div>
+            <div class="form-group">
+              <label>Relationship *</label>
+              <select name="relationship" required>
+                <option value="">Select</option>
+                <option>Mother</option>
+                <option>Father</option>
+                <option>Guardian</option>
+                <option>Other</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row2">
+            <div class="form-group">
+              <label>Email Address *</label>
+              <input type="email" name="email" placeholder="your@email.com" required/>
+            </div>
+            <div class="form-group">
+              <label>Phone Number *</label>
+              <input type="tel" name="phone" placeholder="0720100000" required/>
+            </div>
+          </div>
+          <div class="form-group full">
+            <label>Home Address</label>
+            <input type="text" name="address" placeholder="Westlans, Nairobi, Kenya"/>
+          </div>
+          <div class="form-group full">
+            <label>Previous School (if applicable)</label>
+            <input type="text" name="prevSchool" placeholder="School name and district"/>
+          </div>
+          <div class="form-group full">
+            <label>Tell us about your child (interests, needs, goals)</label>
+            <textarea name="about" rows="4" placeholder="Feel free to share anything that will help us know your child better..."></textarea>
+          </div>
+          <div class="form-check-row">
+            <input type="checkbox" id="termsCheck" required/>
+            <label for="termsCheck">I agree to the <a href="#">Terms & Privacy Policy</a> and confirm all information is accurate.</label>
+          </div>
+          <button type="submit" class="btn-primary full-btn" id="applySubmit">
+            <span>Submit Application</span> <i class="fas fa-paper-plane"></i>
+          </button>
+          <div class="apply-success hidden" id="applySuccess">
+            <i class="fas fa-check-circle"></i>
+            <div>
+              <strong>Application Received!</strong>
+              <p>Thank you! Our admissions team will contact you within 2–3 business days.</p>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- STAFF -->
+  <section id="staff" class="staff-section">
+    <div class="section-header center reveal">
+      <span class="section-tag">Our People</span>
+      <h2 class="section-title">Meet Our <span class="highlight">Leadership Team</span></h2>
+      <p class="section-sub">Dedicated professionals committed to your child's success.</p>
+    </div>
+    <div class="staff-grid">
+      <div class="staff-card reveal">
+        <div class="staff-img"><img src="https://i.pravatar.cc/200?img=47" alt="Principal"/></div>
+        <div class="staff-info">
+          <h3>Dr. Patricia Owens</h3>
+          <span>Principal</span>
+          <p>Ed.D. in Educational Leadership · 20+ years in education</p>
+          <a href="mailto:p.owens@sunridge.edu" class="staff-email"><i class="fas fa-envelope"></i> p.owens@sunridge.edu</a>
+        </div>
+      </div>
+      <div class="staff-card reveal" style="transition-delay:.1s">
+        <div class="staff-img"><img src="https://i.pravatar.cc/200?img=54" alt="VP"/></div>
+        <div class="staff-info">
+          <h3>Mr. James John</h3>
+          <span>Vice Principal</span>
+          <p>M.Ed. · Student Affairs & Discipline Lead</p>
+          <a href="mailto:j.whitfield@sunridge.edu" class="staff-email"><i class="fas fa-envelope"></i> j.whitfield@sunridge.edu</a>
+        </div>
+      </div>
+      <div class="staff-card reveal" style="transition-delay:.2s">
+        <div class="staff-img"><img src="https://i.pravatar.cc/200?img=25" alt="Counselor"/></div>
+        <div class="staff-info">
+          <h3>Ms. Aaliya Patel</h3>
+          <span>School Counselor</span>
+          <p>Licensed MFT · Social-Emotional Wellness Programs</p>
+          <a href="mailto:a.patel@sunridge.edu" class="staff-email"><i class="fas fa-envelope"></i> a.patel@sunridge.edu</a>
+        </div>
+      </div>
+      <div class="staff-card reveal" style="transition-delay:.3s">
+        <div class="staff-img"><img src="https://i.pravatar.cc/200?img=61" alt="STEM Lead"/></div>
+        <div class="staff-info">
+          <h3>Mr. Carlos Kevin</h3>
+          <span>STEM Department Head</span>
+          <p>B.S. Computer Science · Robotics & Coding Programs</p>
+          <a href="mailto:c.rivera@sunridge.edu" class="staff-email"><i class="fas fa-envelope"></i> c.rivera@sunridge.edu</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact-section">
+    <div class="section-header center reveal">
+      <span class="section-tag">Get In Touch</span>
+      <h2 class="section-title">We're Here to <span class="highlight">Help</span></h2>
+    </div>
+    <div class="contact-layout">
+      <div class="contact-info-col reveal-left">
+        <div class="contact-card">
+          <div class="cc-icon blue"><i class="fas fa-map-marker-alt"></i></div>
+          <div>
+            <strong>Address</strong>
+            <p>1400 Sunridge Blvd, Nairobi,KE 91200</p>
+          </div>
+        </div>
+        <div class="contact-card">
+          <div class="cc-icon green"><i class="fas fa-phone-alt"></i></div>
+          <div>
+            <strong>Main Office</strong>
+            <p>0724675842<br/>Mon–Fri, 7:30am – 4:30pm</p>
+          </div>
+        </div>
+        <div class="contact-card">
+          <div class="cc-icon orange"><i class="fas fa-envelope"></i></div>
+          <div>
+            <strong>Email</strong>
+            <p>info@sunridge.edu<br/>admissions@sunridge.edu</p>
+          </div>
+        </div>
+        <div class="contact-card">
+          <div class="cc-icon purple"><i class="fas fa-fax"></i></div>
+          <div>
+            <strong>phone</strong>
+            <p>0724675842</p>
+          </div>
+        </div>
+        <div class="contact-social">
+          <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+      <div class="contact-form-col reveal-right">
+        <form id="contactForm" novalidate>
+          <div class="form-row2">
+            <div class="form-group">
+              <label>Your Name *</label>
+              <input type="text" name="name" placeholder="Full name" required/>
+            </div>
+            <div class="form-group">
+              <label>Email *</label>
+              <input type="email" name="email" placeholder="your@email.com" required/>
+            </div>
+          </div>
+          <div class="form-group full">
+            <label>Subject *</label>
+            <select name="subject" required>
+              <option value="">Select a topic</option>
+              <option>General Inquiry</option>
+              <option>Admissions Question</option>
+              <option>Schedule / Timetable</option>
+              <option>Student Support</option>
+              <option>Billing / Fees</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group full">
+            <label>Message *</label>
+            <textarea name="message" rows="5" placeholder="How can we help you?" required></textarea>
+          </div>
+          <button type="submit" class="btn-primary full-btn" id="contactSubmit">
+            Send Message <i class="fas fa-paper-plane"></i>
+          </button>
+          <div class="contact-success hidden" id="contactSuccess">
+            <i class="fas fa-check-circle"></i> Message sent! We'll respond within 1–2 business days.
+          </div>
+        </form>
+      </div>
+    </div>
+    <div class="map-embed reveal">
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3305.5!2d-118.2437!3d34.0522!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzTCsDAzJzA4LjAiTiAxMTjCsDE0JzM3LjMiVw!5e0!3m2!1sen!2sus!4v1234567890!5m2!1sen!2sus" allowfullscreen="" loading="lazy" title="School Location"></iframe>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <div class="logo-icon"><i class="fas fa-sun"></i></div>
+          <div class="logo-text">
+            <span class="logo-main">Sunridge</span>
+            <span class="logo-sub">Academy</span>
+          </div>
+        </div>
+        <p>Nurturing minds, building character, and inspiring futures since 1989.</p>
+        <p class="footer-addr"><i class="fas fa-map-marker-alt"></i> 1400 Sunridge Blvd, Springfield, CA 91200</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#academics">Academics</a></li>
+          <li><a href="#schedule">Daily Schedule</a></li>
+          <li><a href="#news">News & Events</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Families</h4>
+        <ul>
+          <li><a href="#apply">Apply for Admission</a></li>
+          <li><button class="footer-link-btn" id="footerLogin">Parent Portal Login</button></li>
+          <li><a href="#">Student Handbook</a></li>
+          <li><a href="#">Lunch Menu</a></li>
+          <li><a href="#">Bus Routes</a></li>
+          <li><a href="#">Uniforms / Dress Code</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Stay Connected</h4>
+        <p class="footer-nl-text">Get monthly newsletters and important updates.</p>
+        <form class="footer-nl" id="footerNL">
+          <input type="email" placeholder="your@email.com" required/>
+          <button type="submit"><i class="fas fa-arrow-right"></i></button>
+        </form>
+        <div class="footer-social">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Sunridge Academy. All rights reserved.</span>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Accessibility</a>
+        <a href="#">Non-Discrimination</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- BACK TO TOP -->
+  <button id="backToTop" aria-label="Back to top"><i class="fas fa-chevron-up"></i></button>
+
+  <script src="script.js"></script>
+</body>
+</html>
